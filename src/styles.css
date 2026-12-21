@@ -190,6 +190,17 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
 .privacy .btn:hover { color: var(--paper-raised); }
 
 /* Responsive */
+/* Compact desktop hero so the "Our Apps" cards appear right below it on a laptop screen */
+@media (min-width: 981px) {
+  .hero { padding: 34px 0 28px; }
+  .hero h1 { font-size: clamp(2.2rem, 3.7vw, 3.2rem); margin: 12px 0 14px; }
+  .lead { font-size: 1.05rem; }
+  .hero-actions { margin-top: 20px; }
+  .trust { margin-top: 18px; }
+  .panel-row { padding: 12px 14px; }
+  .apps.section { padding-top: 44px; }
+  .apps .section-head { margin-bottom: 28px; }
+}
 @media (max-width: 980px) {
   .hero-grid { grid-template-columns: 1fr; gap: 36px; }
   .app-grid { grid-template-columns: 1fr; gap: 20px; }
