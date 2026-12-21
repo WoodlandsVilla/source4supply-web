@@ -14,3 +14,7 @@ Static replacement for https://www.source4supply.co.uk built with React + Vite +
 ## Publishing
 
 Source lives on `main`. The built static site is published on `gh-pages`, which GitHub Pages serves.
+
+## Card photos
+
+The three Our Apps card photos live in src/assets/cards/*.jpg.b64 (base64 text) and are decoded into public/images/*.jpg automatically before every build (prebuild). They are served from <base>images/.

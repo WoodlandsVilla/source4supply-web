@@ -119,7 +119,7 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
 .app-card {
   position: relative; display: flex; flex-direction: column; background: var(--paper-raised);
   border: 1px solid var(--line); border-top: 5px solid var(--tone); border-radius: 8px;
-  padding: 28px 26px 26px; box-shadow: 0 24px 48px -32px hsl(24 24% 7% / 0.5);
+  padding: 0 0 26px; overflow: hidden; box-shadow: 0 24px 48px -32px hsl(24 24% 7% / 0.5);
   scroll-margin-top: 96px; transition: transform .2s ease, box-shadow .2s ease;
 }
 .app-card:hover { transform: translateY(-4px); box-shadow: 0 30px 56px -30px hsl(24 24% 7% / 0.55); }
@@ -223,7 +223,7 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
   .pilots-inner { flex-direction: column; align-items: flex-start; }
   .contact-inner { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
-  .app-card { padding: 24px 20px 22px; }
+  .app-card { padding: 0 0 22px; }
   .app-card h3 { font-size: 1.8rem; }
 }
 @media (max-width: 380px) {
@@ -233,4 +233,29 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
+}
+
+/* Card photo headers: identical 16:10 frame on every card */
+.app-photo {
+  position: relative; aspect-ratio: 16 / 10; width: 100%; overflow: hidden;
+  background: var(--tone-soft); border-bottom: 1px solid var(--line);
+}
+.app-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.app-card:hover .app-photo img { transform: scale(1.03); }
+.app-photo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, hsl(24 24% 7% / 0.18) 0%, transparent 38%, transparent 100%);
+  box-shadow: inset 0 -3px 0 var(--tone);
+}
+.pill-on-photo {
+  position: absolute; top: 14px; right: 14px; z-index: 1;
+  background: hsl(36 32% 95% / 0.94); backdrop-filter: blur(6px);
+  box-shadow: 0 2px 8px hsl(24 24% 7% / 0.18);
+}
+.app-card h3, .app-sub, .app-desc, .app-highlights { margin-left: 26px; margin-right: 26px; }
+.app-card h3 { margin-top: 22px; }
+.btn-app { margin-left: 26px; margin-right: 26px; width: calc(100% - 52px); }
+@media (max-width: 760px) {
+  .app-card h3, .app-sub, .app-desc, .app-highlights { margin-left: 20px; margin-right: 20px; }
+  .btn-app { margin-left: 20px; margin-right: 20px; width: calc(100% - 40px); }
 }

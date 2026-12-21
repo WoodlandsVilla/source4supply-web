@@ -16,6 +16,9 @@ type AppCard = {
   cta: string
   href: string
   tone: 'fd' | 'hh' | 'ff'
+  image: string
+  alt: string
+  focus?: string
 }
 
 const APPS: AppCard[] = [
@@ -30,6 +33,9 @@ const APPS: AppCard[] = [
     cta: 'Open FlightDeck Aerial',
     href: FLIGHTDECK,
     tone: 'fd',
+    image: 'images/flightdeck-aerial.jpg',
+    alt: 'Drone pilot flying a drone over a Scottish coastline at golden hour',
+    focus: '50% 40%',
   },
   {
     id: 'hive',
@@ -42,6 +48,9 @@ const APPS: AppCard[] = [
     cta: 'Open Hive & Heather',
     href: HIVE,
     tone: 'hh',
+    image: 'images/hive-and-heather.jpg',
+    alt: 'Beekeeper in a veil holding up a honeycomb frame covered in bees, beside wooden hives',
+    focus: '50% 45%',
   },
   {
     id: 'census',
@@ -54,6 +63,9 @@ const APPS: AppCard[] = [
     cta: 'Open Fauna & Flora Census',
     href: CENSUS,
     tone: 'ff',
+    image: 'images/fauna-flora-census.jpg',
+    alt: 'Illustrated field notebook with a gannet, survey tally marks, coastal sketches and a compass rose',
+    focus: '50% 50%',
   },
 ]
 
@@ -179,32 +191,6 @@ function Hero() {
   )
 }
 
-function AppIcon({ tone }: { tone: AppCard['tone'] }) {
-  if (tone === 'fd')
-    return (
-      <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
-        <circle cx="11" cy="11" r="6" /><circle cx="37" cy="11" r="6" /><circle cx="11" cy="37" r="6" /><circle cx="37" cy="37" r="6" />
-        <path d="M15 15l18 18M33 15L15 33" strokeWidth="3" stroke="currentColor" />
-        <rect x="18" y="18" width="12" height="12" rx="3" />
-      </svg>
-    )
-  if (tone === 'hh')
-    return (
-      <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
-        <path d="M24 4l15 8.5v17L24 38 9 29.5v-17z" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />
-        <path d="M24 14v14M17 18v8M31 18v8" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-        <path d="M24 38v6" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-      </svg>
-    )
-  return (
-    <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
-      <circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" strokeWidth="3" />
-      <circle cx="24" cy="24" r="6" fill="none" stroke="currentColor" strokeWidth="3" />
-      <path d="M24 3v8M24 37v8M3 24h8M37 24h8" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-    </svg>
-  )
-}
-
 function Apps() {
   return (
     <section id="apps" className="apps section" aria-labelledby="apps-title">
@@ -219,9 +205,17 @@ function Apps() {
         <div className="app-grid">
           {APPS.map((a, i) => (
             <article id={a.id} key={a.id} className={'app-card tone-' + a.tone} aria-labelledby={a.id + '-title'}>
-              <div className="app-top">
-                <span className="app-icon"><AppIcon tone={a.tone} /></span>
-                <span className="pill">{a.category}</span>
+              <div className="app-photo">
+                <img
+                  src={BASE + a.image}
+                  alt={a.alt}
+                  width={1200}
+                  height={750}
+                  loading="lazy"
+                  decoding="async"
+                  style={a.focus ? { objectPosition: a.focus } : undefined}
+                />
+                <span className="pill pill-on-photo">{a.category}</span>
               </div>
               <h3 id={a.id + '-title'}>{a.title}</h3>
               <p className="app-sub">{a.subtitle}</p>

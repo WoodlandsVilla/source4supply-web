@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Source4Supply website - static GitHub Pages site",
   "scripts": {
+    "prebuild": "node scripts/decode-images.mjs",
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node scripts/prepare-static.mjs",
     "build:custom-domain": "VITE_BASE_PATH=/ npm run build",
