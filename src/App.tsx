@@ -276,6 +276,47 @@ function Services() {
             </a>
           </aside>
         </div>
+
+        <div className="pwa" aria-labelledby="pwa-title">
+          <div className="pwa-copy">
+            <p className="eyebrow">Also from Source4Supply</p>
+            <h3 id="pwa-title">Progressive Web App Design &amp; Build</h3>
+            <p>
+              Custom, installable Progressive Web App (PWA) design and build for mobile and desktop. Your app installs
+              straight from the browser onto phones, tablets and computers — no app-store download needed — and works
+              like a native app.
+            </p>
+            <ul className="pwa-points">
+              <li>Designed and built around your business, brand and customers</li>
+              <li>Installable on iPhone, Android, Windows and Mac from one codebase</li>
+              <li>Fast, mobile-first and ready to work offline where it helps</li>
+            </ul>
+            <a
+              className="btn btn-primary"
+              href="mailto:fraser@source4supply.co.uk?subject=Progressive%20Web%20App%20Enquiry"
+            >
+              Enquire about a Progressive Web App <Arrow />
+            </a>
+          </div>
+          <div className="pwa-examples">
+            <p className="pwa-examples-label">Live working examples</p>
+            <a className="pwa-example tone-fd" href={FLIGHTDECK} target="_blank" rel="noopener noreferrer">
+              <img src={BASE + 'images/flightdeck-aerial.jpg'} alt="" width={96} height={60} loading="lazy" decoding="async" />
+              <span><strong>FlightDeck Aerial</strong><small>Drone Operations</small></span>
+              <External />
+            </a>
+            <a className="pwa-example tone-hh" href={HIVE} target="_blank" rel="noopener noreferrer">
+              <img src={BASE + 'images/hive-and-heather.jpg'} alt="" width={96} height={60} loading="lazy" decoding="async" />
+              <span><strong>Hive &amp; Heather</strong><small>Beekeeping &amp; Pollinators</small></span>
+              <External />
+            </a>
+            <a className="pwa-example tone-ff" href={CENSUS} target="_blank" rel="noopener noreferrer">
+              <img src={BASE + 'images/fauna-flora-census.jpg'} alt="" width={96} height={60} loading="lazy" decoding="async" />
+              <span><strong>Fauna &amp; Flora Census</strong><small>Wildlife &amp; Field Surveys</small></span>
+              <External />
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   )
