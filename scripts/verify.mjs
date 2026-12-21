@@ -16,6 +16,7 @@ for (const [name, vp] of [['desktop', { width: 1280, height: 800 }], ['mobile', 
   // scroll to apps so hero + showcase are both in view if possible
   const appsTop = await page.evaluate(() => document.getElementById('apps').getBoundingClientRect().top + window.scrollY)
   const out = tag === 'local' ? '/workspace/source4supply-web-ref' : '/workspace'
+  await page.evaluate((y) => window.scrollTo(0, y), 0);
   await page.screenshot({ path: out + '/source4supply-preview-' + name + (tag === 'local' ? '-local' : '') + '.png', clip: { x: 0, y: 0, width: vp.width, height: vp.height } })
   await page.screenshot({ path: out + '/source4supply-' + name + '-full' + (tag === 'local' ? '-local' : '') + '.png', fullPage: true })
   const info = await page.evaluate(() => {
