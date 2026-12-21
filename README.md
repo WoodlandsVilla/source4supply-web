@@ -4,8 +4,8 @@ Static replacement for https://www.source4supply.co.uk built with React + Vite +
 
 ## Base path
 
-- `npm run build` builds for the GitHub Pages project preview at `/source4supply-web/` (default `VITE_BASE_PATH=/source4supply-web/`).
-- `npm run build:custom-domain` builds for the root of a custom domain (`VITE_BASE_PATH=/`), for when `www.source4supply.co.uk` is attached. Add a `CNAME` file containing `www.source4supply.co.uk` to the published output at that point (not included for the preview).
+- npm run build builds production for the root of https://www.source4supply.co.uk (default VITE_BASE_PATH=/) and writes dist/CNAME containing www.source4supply.co.uk.
+- npm run build:preview builds for the github.io project preview at /source4supply-web/.
 
 ## Output
 

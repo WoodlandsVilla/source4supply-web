@@ -18,17 +18,18 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Build preview (base /source4supply-web/)
+      - name: Build production site (base /, custom domain www.source4supply.co.uk)
         run: npm run build
       - name: Push the built site to gh-pages
         run: |
           cd dist
           touch .nojekyll
+          test -f CNAME || { echo 'CNAME missing'; exit 1; }
           git init -q -b gh-pages
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
           git add -A
-          git commit -q -m "Publish Source4Supply website preview"
+          git commit -q -m "Publish Source4Supply website (www.source4supply.co.uk)"
           git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

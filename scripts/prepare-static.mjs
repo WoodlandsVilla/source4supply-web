@@ -14,4 +14,6 @@ await writeFile(join(out, '.nojekyll'), '')
 // Pre-rendered copy so /privacy returns 200 on GitHub Pages.
 await mkdir(join(out, 'privacy'), { recursive: true })
 await copyFile(join(out, 'index.html'), join(out, 'privacy', 'index.html'))
-console.log('prepare-static: wrote 404.html, .nojekyll, privacy/index.html')
+// GitHub Pages custom domain.
+await writeFile(join(out, 'CNAME'), 'www.source4supply.co.uk\n')
+console.log('prepare-static: wrote 404.html, .nojekyll, privacy/index.html, CNAME')
