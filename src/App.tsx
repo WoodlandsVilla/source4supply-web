@@ -228,6 +228,16 @@ function Apps() {
               <a className="btn btn-app" href={a.href} target="_blank" rel="noopener noreferrer">
                 {a.cta} <External />
               </a>
+              {a.id === 'flightdeck' && (
+                <a
+                  className="app-guide-link"
+                  href="https://flightdeck.source4supply.co.uk/guides/FlightDeck-Aerial-Roles-Workflow.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Roles &amp; Workflow Guide (A4 PDF)
+                </a>
+              )}
               <span className="app-index" aria-hidden="true">0{i + 1}</span>
             </article>
           ))}

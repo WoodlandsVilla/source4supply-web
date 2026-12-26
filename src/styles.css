@@ -136,6 +136,8 @@ ul, ol, dl, dd { margin: 0; padding: 0; }
 .app-highlights li::before { content: "✓"; color: var(--tone); font-weight: 800; }
 .btn-app { margin-top: auto; background: var(--tone); color: #fff; padding: 14px 18px; width: 100%; }
 .btn-app:hover { filter: brightness(0.9); }
+.app-guide-link { display: block; margin: 12px 26px 0; text-align: center; font-weight: 700; font-size: 0.95rem; color: var(--tone); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) { .app-guide-link { margin-left: 20px; margin-right: 20px; } }
 .app-index { position: absolute; right: 22px; bottom: 84px; display: none; }
 
 /* Services */
