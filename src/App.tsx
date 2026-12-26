@@ -238,6 +238,26 @@ function Apps() {
                   Roles &amp; Workflow Guide (A4 PDF)
                 </a>
               )}
+              {a.id === 'hive' && (
+                <a
+                  className="app-guide-link"
+                  href="/guides/Hive-and-Heather-Guide.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Roles, Tiers &amp; Workflow Guide (A4 PDF)
+                </a>
+              )}
+              {a.id === 'census' && (
+                <a
+                  className="app-guide-link"
+                  href="/guides/Fauna-and-Flora-Census-Guide.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Tiers, Teams &amp; Workflow Guide (A4 PDF)
+                </a>
+              )}
               <span className="app-index" aria-hidden="true">0{i + 1}</span>
             </article>
           ))}

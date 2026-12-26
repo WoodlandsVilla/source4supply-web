@@ -14,3 +14,17 @@ for (const f of await readdir(src)) {
   await writeFile(join(out, name), Buffer.from(b64, 'base64'))
   console.log('decode-images: wrote', join(out, name))
 }
+
+// Shareable A4 PDF guides are stored as base64 text (src/assets/guides/*.pdf.b64)
+// and decoded into public/guides/ before the Vite build, so the published site
+// serves ordinary PDF files at <base>guides/<name>.pdf.
+const guidesSrc = 'src/assets/guides'
+const guidesOut = join('public', 'guides')
+await mkdir(guidesOut, { recursive: true })
+for (const f of await readdir(guidesSrc)) {
+  if (!f.endsWith('.b64')) continue
+  const b64 = (await readFile(join(guidesSrc, f), 'utf8')).replace(/\s+/g, '')
+  const name = f.slice(0, -4)
+  await writeFile(join(guidesOut, name), Buffer.from(b64, 'base64'))
+  console.log('decode-images: wrote', join(guidesOut, name))
+}
