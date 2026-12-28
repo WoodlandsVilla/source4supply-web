@@ -69,6 +69,40 @@ const APPS: AppCard[] = [
   },
 ]
 
+/** Sighting fields recorded by Fauna & Flora Census (see fieldcount-app convex/schema.ts). */
+const CENSUS_DATA = [
+  {
+    label: 'Species & group',
+    detail:
+      'Common and scientific name, and group: birds, other fauna or flora, plus Winged Wonders (birds, butterflies, moths, dragonflies and pollinators) and the Global Lichen Census.',
+  },
+  {
+    label: 'Count & notes',
+    detail: 'Number of individuals counted (lichen patches or thalli for lichens), with optional field notes.',
+  },
+  {
+    label: 'Date & time',
+    detail: 'Count date and the time the sighting was logged.',
+  },
+  {
+    label: 'Location',
+    detail: 'GPS latitude and longitude, site name, region and survey sector (1–4), anywhere in the world.',
+  },
+  {
+    label: 'Weather',
+    detail:
+      'Conditions noted by the observer (Clear, Cloudy, Windy, Rain, Mist or Heat haze), plus live Open-Meteo weather: sky conditions, temperature (°C), wind (km/h) and humidity (%).',
+  },
+  {
+    label: 'Associated flora',
+    detail: 'Optional plant, flower or tree seen on or near any wildlife sighting.',
+  },
+  {
+    label: 'Lichen details',
+    detail: 'For lichens: growth form (crustose, foliose, fruticose or squamulose) and the substrate it grows on.',
+  },
+]
+
 const CATEGORIES = [
   { name: 'Real Estate & Property', detail: 'Homes, developments and commercial property from above.' },
   { name: 'Events & Weddings', detail: 'Weddings, festivals and outdoor events, flown safely around guests.' },
@@ -225,6 +259,20 @@ function Apps() {
                   <li key={x}>{x}</li>
                 ))}
               </ul>
+              {a.id === 'census' && (
+                <section className="census-data" aria-labelledby="census-data-title">
+                  <h4 id="census-data-title">Census data collected</h4>
+                  <dl>
+                    {CENSUS_DATA.map((d) => (
+                      <div key={d.label}>
+                        <dt>{d.label}</dt>
+                        <dd>{d.detail}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p className="census-data-export">Download your survey data as CSV or GeoJSON.</p>
+                </section>
+              )}
               <a className="btn btn-app" href={a.href} target="_blank" rel="noopener noreferrer">
                 {a.cta} <External />
               </a>
